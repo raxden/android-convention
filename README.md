@@ -61,6 +61,7 @@ android-convention/
 │       ├── android-project-conventions.gradle.kts
 │       ├── extension/           # Shared Kotlin helpers
 │       │   ├── CommonExtension.kt           # android {} accessor helpers
+│       │   ├── CoverageExtension.kt         # `coverage` property / JaCoCo toggle
 │       │   ├── DependencyExtension.kt       # *Bundle dependency helpers
 │       │   ├── ProjectExtension.kt          # getProperty / signing props
 │       │   ├── URLExtension.kt              # repo download helper
@@ -235,7 +236,7 @@ plugins {
 - `testInstrumentationRunner = androidx.test.runner.AndroidJUnitRunner`
 - `debug` signing config using `config/debug.keystore` (alias `androiddebugkey`)
 - `release` signing config loaded from `config/signing.release.properties`
-- `debug`: `applicationIdSuffix = ".debug"`, minify disabled, unit + Android test coverage enabled
+- `debug`: `applicationIdSuffix = ".debug"`, minify disabled, unit + Android test coverage enabled (see the `coverage` property below)
 - `release`: minify + resource shrinking enabled, proguard configured
 - Packaging excludes for common `META-INF` license/kotlin-module clashes
 - Java/Kotlin toolchain (`jvmToolchain`) set from version catalog
@@ -252,7 +253,7 @@ Extends `android-application-conventions` and adds:
 
 - Applies: `com.android.library`, `com.google.devtools.ksp`, `kotlin-parcelize`
 - `compileSdk`, `minSdk` from version catalog
-- `debug`: coverage enabled (`enableUnitTestCoverage`, `enableAndroidTestCoverage`)
+- `debug`: coverage enabled (`enableUnitTestCoverage`, `enableAndroidTestCoverage`); see the `coverage` property below
 - Java/Kotlin toolchain set from version catalog
 
 ### `android-feature-conventions`
@@ -277,6 +278,13 @@ Root-project only. Configures:
 - Registers the [`downloadGradleDependencies`](#tasks), [`downloadGithubActions`](#tasks), [`downloadCheckStyles`](#tasks) and [`downloadDependencies`](#tasks) tasks
 
 > The build variant used by coverage is controlled by the `buildType` Gradle property (defaults to `debug`).
+>
+> JaCoCo instrumentation of the `debug` build type is controlled by the `coverage` Gradle property (defaults to `true`). Pass `-Pcoverage=false` to turn it off where no report is needed (for example PR CI or cache warm-up), which turns off AGP's coverage instrumentation and the JaCoCo agent on test tasks (no `.exec` output). `coverageReport` needs coverage on, so run it without the flag:
+>
+> ```bash
+> ./gradlew testDebugUnitTest -Pcoverage=false   # tests only, no coverage
+> ./gradlew testDebugUnitTest && ./gradlew coverageReport   # tests + coverage report
+> ```
 
 ---
 
