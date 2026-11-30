@@ -94,6 +94,9 @@ subprojects {
             // This rule set provides wrappers for rules implemented by ktlint - https://ktlint.github.io/.
             // https://detekt.dev/docs/rules/formatting/
             "detektPlugins"(libs.findLibraryOrThrow("detekt-formatting").get())
+
+            // Compose Rules for detekt - https://mrmans0n.github.io/compose-rules/detekt/
+            "detektPlugins"(libs.findLibraryOrThrow("detekt-compose").get())
         }
     }
 }
