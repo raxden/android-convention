@@ -73,6 +73,7 @@ gradle-secrets = "2.0.1"
 # Kotlin ecosystem
 # -------------------------------------------------------------------
 coroutines = "1.10.2"
+kotlinx-collections-immutable = "0.5.2"
 kotlinx-serialization-json = "1.10.0"
 
 # -------------------------------------------------------------------
@@ -114,6 +115,7 @@ material-kolor = "4.0.5"
 # -------------------------------------------------------------------
 leakcanary = "2.14"
 detekt = "2.0.0-alpha.6"
+detekt-compose-rules = "0.6.8"
 rootcoverage = "1.12.0"
 test-logger = "4.0.0"
 benManes = "0.53.0"
@@ -269,6 +271,7 @@ coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-androi
 coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines" }
 coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-guava", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
 
 # -------------------------------------------------------------------
@@ -383,6 +386,7 @@ rootcoverage-gradlePlugin = { module = "nl.neotech.plugin.rootcoverage:nl.neotec
 # Detekt 2.x artifacts
 detekt-gradlePlugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 detekt-formatting = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+detekt-compose = { module = "io.nlopez.compose.rules:detekt", version.ref = "detekt-compose-rules" }
 
 [plugins]
 
