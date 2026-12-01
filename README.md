@@ -321,7 +321,7 @@ Registered by `android-project-conventions` under the `dependencies` group:
 | Task | Description |
 |------|-------------|
 | `downloadGradleDependencies` | Downloads the latest `android-convention` archive into `build-logic/`, refreshing the convention plugins. |
-| `downloadGithubActions` | Downloads the shared [`android-github-actions`](https://github.com/raxden/android-github-actions) repo and syncs its contents into the host project's `.github/`. |
+| `downloadGithubActions` | Downloads the shared [`android-github-actions`](https://github.com/raxden/android-github-actions) repo and replaces the host project's `.github/actions/` with the composite actions for its project type. See [Syncing GitHub Actions](#syncing-github-actions). |
 | `downloadCheckStyles` | Downloads the shared checkstyle config (`config/detekt`) from `android-convention` into the host project's `config/`. |
 | `downloadDependencies` | Runs `downloadGradleDependencies`, `downloadGithubActions` and `downloadCheckStyles` in one go. |
 
@@ -337,6 +337,26 @@ Registered by `android-project-conventions` under the `dependencies` group:
 > ```sh
 > ./gradlew rootCoverageReport
 > ```
+
+### Syncing GitHub Actions
+
+`downloadGithubActions` picks the shared composite actions by project type, read from the `raxden.projectType` Gradle property of the root project (usually in `gradle.properties`):
+
+```properties
+raxden.projectType=app   # or: library
+```
+
+| Value | Synced folders of `android-github-actions` |
+|-------|--------------------------------------------|
+| `app` | `actions/common/*` + `actions/app/*` |
+| `library` | `actions/common/*` + `actions/library/*` |
+| _not set_ | `actions/common/*` + `actions/app/*` + `actions/library/*`, with a warning recommending to set it |
+
+Any other value fails the task with the list of valid values.
+
+- **What gets synced:** the host project's `.github/actions/` is deleted and refilled, flat, with the selected actions (`.github/actions/<name>/action.yml`). If the downloaded archive has no root `actions/` folder yet, the legacy `.github/actions/*` of the shared repo is used instead (the task logs it).
+- **What is never touched:** everything else under `.github/` — `workflows/`, `local-actions/`, `dependabot.yml`, etc. Keep repo-specific workflows and actions there.
+- **Safety:** the archive is downloaded and the selection staged in a temporary `.github_tmp/` folder; `.github/actions/` is only replaced once that succeeded. The task fails without changing anything if two selected folders contain an action with the same name or if no action is found. The temporary folder and the zip are always deleted.
 
 ---
 
