@@ -1229,7 +1229,7 @@ Compose:
     active: true
   CompositionLocalAllowlist:
     active: true
-    allowedCompositionLocals: LocalSharedTransitionScope,LocalAnimatedVisibilityScope
+    allowedCompositionLocals: LocalSharedTransitionScope,LocalAnimatedVisibilityScope,LocalIs24HourFormat
   CompositionLocalNaming:
     active: true
   ContentEmitterReturningValues:
