@@ -43,6 +43,13 @@ rootCoverage {
         "**/*\$\$serializer*",
         // Compose @Preview code
         "**/preview/**",
+        // Compose UI (composables, theme, motion, top-level view functions): covered by screenshot
+        // tests, not unit tests
+        "**/composable/**",
+        "**/theme/**",
+        "**/motion/**",
+        "**/view/*Kt.class",
+        "**/view/*Kt\$*.class",
         // Koin modules / DI wiring
         "**/di/**",
         // Room generated DAO and database implementations
