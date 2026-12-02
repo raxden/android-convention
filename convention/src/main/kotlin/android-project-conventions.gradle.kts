@@ -5,7 +5,6 @@ import org.neotech.plugin.rootcoverage.rootCoverage
 import task.DownloadGradleDependencies
 import task.DownloadCheckStyles
 import task.DownloadDependencies
-import task.DownloadGithubActions
 
 plugins {
     id("nl.neotech.plugin.rootcoverage")
@@ -110,7 +109,6 @@ subprojects {
 
 tasks {
     DownloadGradleDependencies.register(project)
-    DownloadGithubActions.register(project)
     DownloadCheckStyles.register(project)
     DownloadDependencies.register(project)
 }
