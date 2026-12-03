@@ -27,15 +27,24 @@ jobs:
       - name: Resolve version key and new version
         id: resolve
         shell: bash
+        env:
+          EVENT_ACTION: ${{ github.event.action }}
+          VERSION: ${{ github.event.client_payload.version }}
         run: |
-          case "${{ github.event.action }}" in
+          set -euo pipefail
+
+          case "$EVENT_ACTION" in
             update-commons-bom)   key="commons-bom" ;;
             update-platform-bom)  key="platform-bom" ;;
             update-component-bom) key="component-bom" ;;
-            *) echo "Unknown event type: ${{ github.event.action }}"; exit 1 ;;
+            *) echo "Unknown event type: $EVENT_ACTION"; exit 1 ;;
           esac
 
-          version="${{ github.event.client_payload.version }}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version in client_payload: expected MAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          version="$VERSION"
 
           echo "key=$key" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -43,9 +52,12 @@ jobs:
 
       - name: Update version in libraries.versions.toml
         shell: bash
+        env:
+          KEY: ${{ steps.resolve.outputs.key }}
+          VERSION: ${{ steps.resolve.outputs.version }}
         run: |
-          key="${{ steps.resolve.outputs.key }}"
-          version="${{ steps.resolve.outputs.version }}"
+          key="$KEY"
+          version="$VERSION"
           file="gradle/libraries.versions.toml"
 
           sed -i "s/^${key} = \".*\"/${key} = \"${version}\"/" "$file"
@@ -55,15 +67,21 @@ jobs:
 
       - name: Commit and push changes
         shell: bash
+        env:
+          KEY: ${{ steps.resolve.outputs.key }}
+          VERSION: ${{ steps.resolve.outputs.version }}
+          GIT_USER_NAME: ${{ vars.CI_GIT_USER_NAME }}
+          GIT_USER_EMAIL: ${{ vars.CI_GIT_USER_EMAIL }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          git config user.name "${{ vars.CI_GIT_USER_NAME }}"
-          git config user.email "${{ vars.CI_GIT_USER_EMAIL }}"
+          git config user.name "$GIT_USER_NAME"
+          git config user.email "$GIT_USER_EMAIL"
 
           git add gradle/libraries.versions.toml
 
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: update ${{ steps.resolve.outputs.key }} to ${{ steps.resolve.outputs.version }}"
-            git push origin ${{ github.ref_name }}
+            git commit -m "chore: update $KEY to $VERSION"
+            git push origin "$REF_NAME"
           fi
