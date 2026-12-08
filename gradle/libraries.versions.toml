@@ -369,6 +369,7 @@ platform-engagement = { module = "com.raxdenstudios:platform-engagement" }
 platform-network = { module = "com.raxdenstudios:platform-network" }
 platform-featureflag = { module = "com.raxdenstudios:platform-featureflag" }
 platform-notification = { module = "com.raxdenstudios:platform-notification" }
+platform-games = { module = "com.raxdenstudios:platform-games" }
 
 # -------------------------------------------------------------------
 # RaxdenStudios - Android component libs
