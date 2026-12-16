@@ -3,6 +3,7 @@ import extension.getSigningConfigProperties
 import extension.isCoverageEnabled
 import extension.libs
 import extension.versions
+import task.CheckDexClassCount
 
 plugins {
     id("com.android.application")
@@ -88,6 +89,12 @@ android {
             excludes.add("META-INF/LICENSE-notice.md")
             excludes.add("META-INF/*.kotlin_module")
         }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        CheckDexClassCount.register(project, variant)
     }
 }
 

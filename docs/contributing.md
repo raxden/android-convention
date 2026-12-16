@@ -12,7 +12,7 @@ android-convention/
 │       ├── *.gradle.kts           # convention plugins
 │       ├── extension/             # helpers
 │       ├── model/Versions.kt      # catalog keys
-│       └── task/                  # sync tasks
+│       └── task/                  # sync and check tasks
 ├── config/detekt/detekt.yml       # detekt rules
 ├── gradle/libraries.versions.toml # version catalog
 ├── docs/                          # documentation
