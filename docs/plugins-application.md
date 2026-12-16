@@ -34,6 +34,14 @@ Build types:
 
 For the release build, ProGuard uses `proguard-android-optimize.txt` and the module file `proguard-rules.pro`. Native debug symbols go into the AAB so Google Play can read native crashes.
 
+### Dex class limit
+
+`bundleRelease` runs `checkReleaseDexClassCount`. The build fails if a dex file of the AAB has more than 32,000 classes.
+
+- **Why:** 64-bit Android 10 and 11 cannot find some classes when a dex file has more than 32,768. The app then crashes on start. The margin is for the classes that Google Play adds after the upload.
+- **If it fails:** look for broad R8 keep rules, such as `-keep class * { ... }`. They can be in the app or in a library that you added or updated.
+- **Limits:** the check reads the AAB only. `assembleRelease` and debug builds do not run it.
+
 ## android-compose-application-conventions
 
 Applies `android-application-conventions` and adds:
