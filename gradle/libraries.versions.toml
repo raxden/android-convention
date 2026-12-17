@@ -149,7 +149,7 @@ android-publish-library = "0.57.30"
 android-publish-platform = "0.57.30"
 
 commons-bom = "4.1.4"
-platform-bom = "3.7.2"
+platform-bom = "3.7.3"
 junit-jupiter = "5.10.0"
 junit4 = "4.13.2"
 
