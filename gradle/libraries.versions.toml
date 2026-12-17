@@ -150,7 +150,6 @@ android-publish-platform = "0.57.30"
 
 commons-bom = "4.1.4"
 platform-bom = "3.5.0"
-component-bom = "3.0.0"
 junit-jupiter = "5.10.0"
 junit4 = "4.13.2"
 
@@ -385,13 +384,6 @@ platform-featureflag = { module = "com.raxdenstudios:platform-featureflag" }
 platform-notification = { module = "com.raxdenstudios:platform-notification" }
 platform-games = { module = "com.raxdenstudios:platform-games" }
 platform-auth = { module = "com.raxdenstudios:platform-auth" }
-
-# -------------------------------------------------------------------
-# RaxdenStudios - Android component libs
-# -------------------------------------------------------------------
-
-component-bom = { module = "com.raxdenstudios:component-bom", version.ref = "component-bom" }
-component-permission = { module = "com.raxdenstudios:component-permission" }
 
 # -------------------------------------------------------------------
 # Build-logic / plugin classpath dependencies (included build)

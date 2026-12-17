@@ -17,7 +17,7 @@ Keys used by the convention plugins (`model/Versions.kt`): `minSdk`, `compileSdk
 
 - Compose libraries have no version. The `androidx-compose-bom` sets it.
 - Firebase libraries use `firebase-bom`.
-- RaxdenStudios libraries use `commons-bom`, `platform-bom` and `component-bom`.
+- RaxdenStudios libraries use `commons-bom` and `platform-bom`.
 - A comment in the file explains each pinned version (for example `material-kolor`).
 
 ## Plugin aliases of this repo
@@ -55,7 +55,7 @@ The `convention` module needs the Gradle plugins it applies. The catalog has ent
 
 ## Automatic updates
 
-The workflow `.github/workflows/ci_update_dependencies.yml` updates `commons-bom`, `platform-bom` and `component-bom`. The commons, platform and components repos send a `repository_dispatch` event after they publish. The workflow checks the version format, edits the file and pushes a commit `chore: update <key> to <version>`.
+The workflow `.github/workflows/ci_update_dependencies.yml` updates `commons-bom` and `platform-bom`. The commons and platform repos send a `repository_dispatch` event after they publish. The workflow checks the version format, edits the file and pushes a commit `chore: update <key> to <version>`.
 
 All other versions change by hand.
 
