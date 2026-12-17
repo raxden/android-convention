@@ -5,7 +5,6 @@ on:
     types:
       - update-commons-bom
       - update-platform-bom
-      - update-component-bom
 
 permissions:
   contents: write
@@ -36,7 +35,6 @@ jobs:
           case "$EVENT_ACTION" in
             update-commons-bom)   key="commons-bom" ;;
             update-platform-bom)  key="platform-bom" ;;
-            update-component-bom) key="component-bom" ;;
             *) echo "Unknown event type: $EVENT_ACTION"; exit 1 ;;
           esac
 
