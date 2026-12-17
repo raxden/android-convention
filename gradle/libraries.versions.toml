@@ -391,7 +391,6 @@ platform-auth = { module = "com.raxdenstudios:platform-auth" }
 # -------------------------------------------------------------------
 
 component-bom = { module = "com.raxdenstudios:component-bom", version.ref = "component-bom" }
-component-rating = { module = "com.raxdenstudios:component-rating" }
 component-permission = { module = "com.raxdenstudios:component-permission" }
 
 # -------------------------------------------------------------------
