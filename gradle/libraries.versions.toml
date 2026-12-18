@@ -385,6 +385,7 @@ platform-notification = { module = "com.raxdenstudios:platform-notification" }
 platform-games = { module = "com.raxdenstudios:platform-games" }
 platform-auth = { module = "com.raxdenstudios:platform-auth" }
 platform-consent = { module = "com.raxdenstudios:platform-consent" }
+platform-whatsnew = { module = "com.raxdenstudios:platform-whatsnew" }
 
 # -------------------------------------------------------------------
 # Build-logic / plugin classpath dependencies (included build)
