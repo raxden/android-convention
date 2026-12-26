@@ -35,6 +35,7 @@ Configures:
 - Java source and target compatibility from the catalog. The Kotlin `jvmToolchain` uses `jdk`.
 - Debug build type: minify off, unit test coverage on (see [Project plugin](plugin-project.md#coverage)).
 - Packaging excludes for `META-INF/LICENSE.md` and `META-INF/LICENSE-notice.md`.
+- Unit-test JVMs start with the Byte Buddy agent (`-javaagent`), so MockK never has to attach it at run time. The attach can fail on macOS after some Robolectric tests, and every MockK test after that fails with `Could not self-attach to current VM`. See `UnitTestExtension.kt`.
 
 ## android-feature-conventions
 
