@@ -24,6 +24,7 @@ Configures:
 - `buildFeatures.buildConfig = true`.
 - `testInstrumentationRunner = androidx.test.runner.AndroidJUnitRunner`.
 - Packaging excludes for `META-INF/LICENSE.md`, `META-INF/LICENSE-notice.md` and `META-INF/*.kotlin_module`.
+- Unit-test JVMs start with the Byte Buddy agent (`-javaagent`), so MockK never has to attach it at run time. The attach can fail on macOS after some Robolectric tests, and every MockK test after that fails with `Could not self-attach to current VM`. See `UnitTestExtension.kt`.
 
 Build types:
 

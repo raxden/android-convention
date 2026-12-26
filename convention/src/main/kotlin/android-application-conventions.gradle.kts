@@ -2,6 +2,7 @@ import extension.disableJacocoTestAgent
 import extension.getSigningConfigProperties
 import extension.isCoverageEnabled
 import extension.libs
+import extension.preloadByteBuddyAgent
 import extension.versions
 import task.CheckDexClassCount
 
@@ -14,6 +15,9 @@ plugins {
 // JaCoCo coverage for debug builds/tests; `-Pcoverage=false` turns it off (see CoverageExtension.kt)
 val coverageEnabled = isCoverageEnabled
 if (!coverageEnabled) disableJacocoTestAgent()
+
+// MockK needs the Byte Buddy agent; loading it at JVM start avoids the flaky self-attach (see UnitTestExtension.kt)
+preloadByteBuddyAgent()
 
 android {
 
