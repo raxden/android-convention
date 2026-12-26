@@ -55,7 +55,9 @@ The `convention` module needs the Gradle plugins it applies. The catalog has ent
 
 ## Automatic updates
 
-The workflow `.github/workflows/ci_update_dependencies.yml` updates `commons-bom` and `platform-bom`. The commons and platform repos send a `repository_dispatch` event after they publish. The workflow checks the version format, edits the file and pushes a commit `chore: update <key> to <version>`.
+The workflow `.github/workflows/ci_update_dependencies.yml` updates `commons-bom` and `platform-bom`. The commons and platform repos send a `repository_dispatch` event after they publish. The workflow runs `.github/scripts/update_dependency_version.sh`. The script checks the version format, never lowers a version, edits the file and pushes a commit `chore: update <key> to <version>`. If the push is rejected, it fetches the branch again and retries.
+
+To test the script offline, run `bash .github/scripts/tests/update_dependency_version_test.sh`.
 
 All other versions change by hand.
 
