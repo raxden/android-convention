@@ -145,9 +145,9 @@ timber-test = "1.0.1"
 # Your artifacts
 # -------------------------------------------------------------------
 # KMP modules need 0.58.0 or later (see docs/plugins-library.md)
-android-versioning = "0.57.30"
-android-publish-library = "0.57.30"
-android-publish-platform = "0.57.30"
+android-versioning = "0.58.0"
+android-publish-library = "0.58.0"
+android-publish-platform = "0.58.0"
 
 commons-bom = "4.1.4"
 platform-bom = "3.11.0"
