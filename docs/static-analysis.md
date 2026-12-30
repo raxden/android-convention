@@ -26,6 +26,12 @@ Both come from the version catalog.
 ./gradlew detektBaseline       # save current issues as a baseline
 ```
 
+## Kotlin Multiplatform modules
+
+In a KMP module, the plain `detekt` task finds no files by default. It passes without checking anything. `kmp-library-conventions` fixes this: `detekt` and `detektBaseline` read all the source sets of the module, for example `commonMain`, `androidMain`, `iosMain`, `commonTest` and `androidHostTest`. Source sets that you add later are included. Generated code in `build/` is not.
+
+Some rules do not run on tests. The `excludes` lists in the rule file have the Android and the KMP test folders. If you add a target with a new test folder, add the folder there.
+
 ## The rule file
 
 `config/detekt/detekt.yml` has the usual detekt sections, plus `ktlint` and `Compose`.

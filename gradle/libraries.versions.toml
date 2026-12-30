@@ -144,6 +144,7 @@ timber-test = "1.0.1"
 # -------------------------------------------------------------------
 # Your artifacts
 # -------------------------------------------------------------------
+# KMP modules need 0.58.0 or later (see docs/plugins-library.md)
 android-versioning = "0.57.30"
 android-publish-library = "0.57.30"
 android-publish-platform = "0.57.30"
@@ -284,6 +285,7 @@ koin-compose-viewmodel-navigation = { module = "io.insert-koin:koin-compose-view
 # -------------------------------------------------------------------
 # KotlinX
 # -------------------------------------------------------------------
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines" }
 coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-guava", version.ref = "coroutines" }
@@ -477,6 +479,7 @@ android-feature-conventions = { id = "android-feature-conventions" }
 android-library-conventions = { id = "android-library-conventions" }
 android-project-conventions = { id = "android-project-conventions" }
 android-screenshot-test-conventions = { id = "android-screenshot-test-conventions" }
+kmp-library-conventions = { id = "kmp-library-conventions" }
 
 
 [bundles]

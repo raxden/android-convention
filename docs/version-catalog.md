@@ -18,6 +18,7 @@ Keys used by the convention plugins (`model/Versions.kt`): `minSdk`, `compileSdk
 - Compose libraries have no version. The `androidx-compose-bom` sets it.
 - Firebase libraries use `firebase-bom`.
 - RaxdenStudios libraries use `commons-bom` and `platform-bom`.
+- In a KMP module, use `coroutines-core` in `commonMain` and `coroutines-android` in `androidMain`.
 - A comment in the file explains each pinned version (for example `material-kolor`).
 
 ## Plugin aliases of this repo
@@ -34,6 +35,7 @@ The `[plugins]` section ends with the plugins of this repo. Use them as `libs.pl
 | `android-compose-feature-conventions` | `android-compose-feature-conventions` |
 | `android-project-conventions` | `android-project-conventions` |
 | `android-screenshot-test-conventions` | `android-screenshot-test-conventions` |
+| `kmp-library-conventions` | `kmp-library-conventions` |
 
 ## Bundles
 
