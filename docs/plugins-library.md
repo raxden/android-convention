@@ -8,6 +8,7 @@ This page covers the plugins for library and feature modules. Use them for every
 | `android-feature-conventions` | Feature module without Compose |
 | `android-compose-library-conventions` | Library module with Compose |
 | `android-compose-feature-conventions` | Feature module with Compose |
+| `kmp-library-conventions` | Kotlin Multiplatform (KMP) library module without Compose |
 
 ## How they relate
 
@@ -17,6 +18,8 @@ android-library-conventions
 └── android-compose-library-conventions
     └── android-compose-feature-conventions
 ```
+
+`kmp-library-conventions` stands alone: a KMP module uses other Android and Kotlin plugins.
 
 The feature plugins add nothing. They only apply their parent. Use them so the build file shows the module type.
 
@@ -53,6 +56,54 @@ Applies `android-library-conventions` and adds:
 ## android-compose-feature-conventions
 
 Applies `android-compose-library-conventions` only.
+
+## kmp-library-conventions
+
+For a library that shares code between Android and iOS. Do not apply `android-library-conventions` in the same module.
+
+Applies:
+
+- `org.jetbrains.kotlin.multiplatform`
+- `com.android.kotlin.multiplatform.library`
+
+It does not apply KSP or `kotlin-parcelize`. Add them in the module if you need them.
+
+Configures:
+
+- Targets: `android`, `iosArm64` and `iosSimulatorArm64`.
+- `compileSdk`, `minSdk`, the Kotlin JVM target and the `jvmToolchain` from the catalog.
+- Android host tests (unit tests on the JVM), with coverage and the Byte Buddy agent. They live in `src/androidHostTest/kotlin`. Tests in `src/commonTest/kotlin` run with them too.
+- A `testDebugUnitTest` task. A KMP module has no build types, so without this task CI skips its tests and still passes.
+- The sources of the `detekt` task (see [Static analysis](static-analysis.md#kotlin-multiplatform-modules)).
+- The coverage reports (see [Project plugin](plugin-project.md#kotlin-multiplatform-modules)).
+
+```kotlin
+// libraries/core/build.gradle.kts
+plugins {
+    alias(libs.plugins.kmp.library.conventions)
+}
+
+kotlin {
+    android {
+        namespace = "com.example.core"
+    }
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.coroutines.core)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.truth)
+        }
+    }
+}
+```
+
+Good to know:
+
+- To run one test, use `testAndroidHostTest --tests "..."`. The `testDebugUnitTest` task has no `--tests` option.
+- Do not call `withHostTest {}` in the module. The plugin already did it, and a second call fails. To change a test option, use `compilations.withType<KotlinMultiplatformAndroidHostTestCompilation>().configureEach { isReturnDefaultValues = true }` inside `android {}`.
+- Pull request checks do not compile the iOS code. Run `compileKotlinIosArm64` to check it.
+- `android-versioning` and `android-publish-library` support KMP modules from version `0.58.0`. With an older version the build fails with ``requires an `plugin` to be applied``. The catalog still has an older version, so raise it before you publish a KMP module.
 
 ## Example
 

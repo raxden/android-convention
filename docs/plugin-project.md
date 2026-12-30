@@ -38,6 +38,15 @@ The plugin also makes `coverageReport` run after the test tasks. So this works i
 ./gradlew testDebugUnitTest coverageReport
 ```
 
+### Kotlin Multiplatform modules
+
+The root coverage plugin does not support KMP modules. It creates `coverageReport` for them but leaves it empty. `kmp-library-conventions` fills it, and adds the module to `rootCoverageReport`.
+
+- The report has the code compiled for Android: `commonMain` and `androidMain`. iOS code has no coverage.
+- The results come from the host tests. Device tests are not included.
+- Files with `@JvmMultifileClass` do not appear in the report. JaCoCo skips the classes that Kotlin makes for them.
+- The exclude list and the `coverage` property work as in other modules.
+
 ### The coverage property
 
 Debug builds collect JaCoCo coverage by default. Pass `-Pcoverage=false` to turn it off. This disables AGP coverage and the JaCoCo agent on test tasks. Use it on CI jobs that only run tests.

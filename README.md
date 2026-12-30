@@ -24,6 +24,7 @@ A convention plugin is a small Gradle plugin that holds the build setup shared b
 | `android-feature-conventions` | Feature module without Compose | [Library plugins](https://github.com/raxden/android-convention/blob/master/docs/plugins-library.md) |
 | `android-compose-library-conventions` | Library module with Compose | [Library plugins](https://github.com/raxden/android-convention/blob/master/docs/plugins-library.md) |
 | `android-compose-feature-conventions` | Feature module with Compose | [Library plugins](https://github.com/raxden/android-convention/blob/master/docs/plugins-library.md) |
+| `kmp-library-conventions` | Kotlin Multiplatform library module (Android and iOS) without Compose | [Library plugins](https://github.com/raxden/android-convention/blob/master/docs/plugins-library.md#kmp-library-conventions) |
 | `android-screenshot-test-conventions` | Screenshot tests with Roborazzi | [Screenshot tests](https://github.com/raxden/android-convention/blob/master/docs/screenshot-tests.md) |
 
 In a build file, use the alias from the catalog. The alias replaces dashes with dots:

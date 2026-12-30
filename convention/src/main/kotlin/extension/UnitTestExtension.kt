@@ -4,6 +4,7 @@ import org.gradle.api.Project
 import org.gradle.api.file.FileCollection
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.testing.Test
+import org.gradle.language.base.plugins.LifecycleBasePlugin
 import org.gradle.process.CommandLineArgumentProvider
 import java.util.concurrent.Callable
 
@@ -21,6 +22,22 @@ fun Project.preloadByteBuddyAgent() {
     tasks.withType(Test::class.java).configureEach {
         // Read lazily: the Android plugin replaces the task classpath after this block runs.
         jvmArgumentProviders.add(ByteBuddyAgentArgumentProvider(files(Callable { classpath })))
+    }
+}
+
+/**
+ * Adds a `testDebugUnitTest` task that runs every JVM test of a Kotlin Multiplatform module: the
+ * Android host tests and the tests of a `jvm()` target when the module has one.
+ *
+ * CI runs `testDebugUnitTest` in all modules. A KMP module has no build types, so without this task
+ * Gradle skips the module and its tests never run. It has no test options of its own: to filter with
+ * `--tests`, run `testAndroidHostTest`. Kotlin/Native tests are not included, because they need macOS.
+ */
+fun Project.registerDebugUnitTestTask() {
+    tasks.register("testDebugUnitTest") {
+        group = LifecycleBasePlugin.VERIFICATION_GROUP
+        description = "Runs the JVM tests of this Kotlin Multiplatform module."
+        dependsOn(tasks.withType(Test::class.java))
     }
 }
 
