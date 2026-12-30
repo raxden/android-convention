@@ -103,7 +103,7 @@ Good to know:
 - To run one test, use `testAndroidHostTest --tests "..."`. The `testDebugUnitTest` task has no `--tests` option.
 - Do not call `withHostTest {}` in the module. The plugin already did it, and a second call fails. To change a test option, use `compilations.withType<KotlinMultiplatformAndroidHostTestCompilation>().configureEach { isReturnDefaultValues = true }` inside `android {}`.
 - Pull request checks do not compile the iOS code. Run `compileKotlinIosArm64` to check it.
-- `android-versioning` and `android-publish-library` support KMP modules from version `0.58.0`. With an older version the build fails with ``requires an `plugin` to be applied``. The catalog still has an older version, so raise it before you publish a KMP module.
+- `android-versioning` and `android-publish-library` support KMP modules from version `0.58.0`. With an older version the build fails with ``requires an `plugin` to be applied``.
 
 ## Example
 
