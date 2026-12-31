@@ -390,6 +390,7 @@ platform-auth = { module = "com.raxdenstudios:platform-auth" }
 platform-consent = { module = "com.raxdenstudios:platform-consent" }
 platform-whatsnew = { module = "com.raxdenstudios:platform-whatsnew" }
 platform-announcement = { module = "com.raxdenstudios:platform-announcement" }
+platform-billing = { module = "com.raxdenstudios:platform-billing" }
 
 # -------------------------------------------------------------------
 # Build-logic / plugin classpath dependencies (included build)
