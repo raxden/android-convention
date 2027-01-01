@@ -391,6 +391,7 @@ platform-consent = { module = "com.raxdenstudios:platform-consent" }
 platform-whatsnew = { module = "com.raxdenstudios:platform-whatsnew" }
 platform-announcement = { module = "com.raxdenstudios:platform-announcement" }
 platform-billing = { module = "com.raxdenstudios:platform-billing" }
+platform-cloudsync = { module = "com.raxdenstudios:platform-cloudsync" }
 
 # -------------------------------------------------------------------
 # Build-logic / plugin classpath dependencies (included build)
